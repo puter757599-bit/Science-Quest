@@ -427,6 +427,18 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.da
 function saveNameAndStart() {
   const v = $('studentNameInput').value.trim();
   if (v) { studentName = v; localStorage.setItem('scienceStudentName', v); }
+  if (gasUrl) {
+    fetch(gasUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'logLogin',
+        student: studentName,
+        device: navigator.userAgent.includes('Mobile') ? '手機/平板' : '電腦'
+      })
+    }).catch(() => {});
+  }
   show('quiz');
 }
 function quickStart(sub) {
@@ -544,6 +556,38 @@ function next() {
   render();
 }
 
+function sendSummaryReport(dayRecords) {
+  if (!gasUrl) return;
+  const dayCount = dayRecords.length;
+  const dayCorrect = dayRecords.filter(x => x.correct).length;
+  const weakMap = {};
+  dayRecords.forEach(x => {
+    if (!x.correct) {
+      const key = `${x.subject}・${x.topic}（${x.concept || x.topic}）`;
+      weakMap[key] = (weakMap[key] || 0) + 1;
+    }
+  });
+  const weakTopics = Object.entries(weakMap)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([name, wrong]) => ({ name, wrong }));
+
+  fetch(gasUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      action: 'sendSummary',
+      summary: {
+        student: studentName,
+        dayCount,
+        dayCorrect,
+        weakTopics
+      }
+    })
+  }).catch(() => {});
+}
+
 function answer(chosenOrigIdx) {
   if (answered) return;
   answered = true;
@@ -564,7 +608,13 @@ function answer(chosenOrigIdx) {
   if (!isCorrect) $(`opt_${chosenOrigIdx}`).classList.add('wrong');
 
   const praises = ['🌟 太厲害了！宇宙能量 +4！', '🚀 精準命中！你超強的！', '✨ 漂亮！你的科學腦袋運轉得超快！', '🎉 答對了！離宇宙指揮官又更近一步！'];
-  const dayCount = history.filter(x => x.day === today()).length;
+  const dayRecords = history.filter(x => x.day === today());
+  const dayCount = dayRecords.length;
+
+  // 達成 25 題目標（或之後每超過 5 題）一次彙整發送 Telegram 戰報
+  if (dayCount === 25 || (dayCount > 25 && dayCount % 5 === 0)) {
+    sendSummaryReport(dayRecords);
+  }
 
   $('feedback').innerHTML = `
     <div class="feedback ${isCorrect ? '' : 'bad'}">
@@ -573,8 +623,8 @@ function answer(chosenOrigIdx) {
       <p><b>🧠 核心概念：${esc(current.concept || current.topic)}</b><br>${esc(current.explanation)}</p>
       ${Array.isArray(current.reasons) && current.reasons.some(Boolean) ? `<p><b>🔍 各選項為何對／錯：</b><br>${order.map((idx, i) => `${'ABCD'[i]}. ${esc(current.options[idx])}：${esc(current.reasons[idx] || '詳見核心解析')}`).join('<br>')}</p>` : ''}
       ${current.tip ? `<p><b>💡 常考提醒：</b>${esc(current.tip)}</p>` : ''}
-      ${dayCount === 25 ? '<p class="pill green">🎊 恭喜完成今日 25 題目標！願意繼續挑戰的你，超級值得稱讚！</p>' : ''}
-      ${dayCount > 25 && dayCount % 5 === 0 ? `<p class="pill amber">🔥 你今天已經完成 ${dayCount} 題了！超強學習力！</p>` : ''}
+      ${dayCount === 25 ? '<p class="pill green">🎊 恭喜完成今日 25 題目標！已為你傳送今日戰報給老師，願意繼續挑戰的你超棒！</p>' : ''}
+      ${dayCount > 25 && dayCount % 5 === 0 ? `<p class="pill amber">🔥 你今天已經完成 ${dayCount} 題了！已更新戰報，超強學習力！</p>` : ''}
       <div style="margin-top:12px"><button class="primary" onclick="next()">下一題 →</button></div>
     </div>
   `;
