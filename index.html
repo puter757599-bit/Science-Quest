@@ -7,8 +7,7 @@
 <style>
   :root {
     --bg-deep: #0b1021;
-    --bg-card: rgba(20, 29, 56, 0.82);
-    --bg-card-hover: rgba(30, 42, 78, 0.9);
+    --bg-card: rgba(20, 29, 56, 0.85);
     --border-glow: rgba(114, 155, 255, 0.25);
     --text-main: #eef3ff;
     --text-muted: #98a9cf;
@@ -34,7 +33,7 @@
   button { cursor: pointer; border: 0; transition: all 0.2s ease; }
 
   header {
-    background: rgba(11, 16, 33, 0.82);
+    background: rgba(11, 16, 33, 0.85);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-glow);
     position: sticky; top: 0; z-index: 20;
@@ -70,13 +69,14 @@
   .hero {
     background: linear-gradient(135deg, rgba(28, 43, 89, 0.9), rgba(45, 29, 84, 0.85));
     border: 1px solid rgba(167, 139, 250, 0.35);
-    border-radius: 24px; padding: 30px;
+    border-radius: 24px; padding: 28px 30px;
     display: flex; align-items: center; justify-content: space-between; gap: 20px;
     box-shadow: 0 14px 40px rgba(0,0,0,0.35);
   }
-  .hero h1 { font-size: 1.9rem; margin: 10px 0 8px; }
+  .hero h1 { font-size: 1.85rem; margin: 10px 0 8px; }
   .hero p { color: #c7d6f5; line-height: 1.7; margin: 0; }
-  .planet { font-size: 5.5rem; filter: drop-shadow(0 0 22px rgba(56,189,248,0.45)); }
+  .planet { font-size: 5rem; filter: drop-shadow(0 0 22px rgba(56,189,248,0.45)); }
+
   .pill {
     display: inline-block; padding: 5px 12px; border-radius: 20px;
     font-size: 0.82rem; font-weight: 700;
@@ -85,6 +85,7 @@
   .pill.purple { background: rgba(167,139,250,0.18); color: #d8b4fe; border-color: rgba(167,139,250,0.35); }
   .pill.green { background: rgba(52,211,153,0.18); color: #6ee7b7; border-color: rgba(52,211,153,0.35); }
   .pill.amber { background: rgba(251,191,36,0.18); color: #fde68a; border-color: rgba(251,191,36,0.35); }
+  .pill.rose { background: rgba(251,113,133,0.18); color: #fecdd3; border-color: rgba(251,113,133,0.35); }
 
   .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-top: 20px; }
   .card {
@@ -100,12 +101,12 @@
   .progress { height: 12px; background: rgba(255,255,255,0.08); border-radius: 30px; overflow: hidden; margin: 14px 0 8px; }
   .fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399); border-radius: 30px; transition: width 0.4s ease; }
 
-  .stats { display: flex; gap: 28px; margin: 18px 0; flex-wrap: wrap; }
-  .stat b { display: block; font-size: 1.65rem; color: #7dd3fc; }
+  .stats { display: flex; gap: 24px; margin: 16px 0; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 1.6rem; color: #7dd3fc; }
 
   .primary {
     background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff;
-    padding: 12px 22px; border-radius: 12px; font-weight: 800;
+    padding: 12px 20px; border-radius: 12px; font-weight: 800;
     box-shadow: 0 6px 20px rgba(56,189,248,0.25);
   }
   .primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
@@ -115,6 +116,23 @@
     padding: 10px 16px; border-radius: 11px; font-weight: 700;
   }
   .secondary:hover { background: rgba(255,255,255,0.14); }
+  .btn-amber {
+    background: rgba(251,191,36,0.16); color: #fde68a;
+    border: 1px solid rgba(251,191,36,0.45);
+    padding: 11px 18px; border-radius: 12px; font-weight: 800;
+  }
+  .btn-amber:hover { background: rgba(251,191,36,0.26); }
+  .btn-rose {
+    background: rgba(251,113,133,0.16); color: #fecdd3;
+    border: 1px solid rgba(251,113,133,0.45);
+    padding: 11px 18px; border-radius: 12px; font-weight: 700;
+  }
+  .btn-rose:hover { background: rgba(251,113,133,0.26); }
+  .btn-green {
+    background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+    padding: 12px 20px; border-radius: 12px; font-weight: 800;
+  }
+  .btn-green:hover { filter: brightness(1.08); }
 
   .subject-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
   .sub-card {
@@ -136,25 +154,48 @@
   .option {
     width: 100%; text-align: left; background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
-    padding: 14px 16px; margin: 8px 0; color: var(--text-main); font-size: 1rem;
+    padding: 14px 16px; margin: 8px 0; color: var(--text-main); font-size: 1.02rem; line-height: 1.5;
   }
   .option:hover:not(:disabled) { border-color: var(--accent-cyan); background: rgba(56,189,248,0.12); }
   .option.correct { border-color: var(--accent-green); background: rgba(52,211,153,0.18); color: #a7f3d0; }
   .option.wrong { border-color: var(--accent-rose); background: rgba(251,113,133,0.18); color: #fecdd3; }
   .option:disabled { cursor: default; }
 
+  /* 弱底友善：五段式解題卡片 */
   .feedback {
-    padding: 18px; border-radius: 14px; margin-top: 16px; line-height: 1.7;
-    background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.35);
+    padding: 18px; border-radius: 16px; margin-top: 18px; line-height: 1.7;
+    background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.35);
   }
-  .feedback.bad { background: rgba(251,113,133,0.1); border-color: rgba(251,113,133,0.35); }
+  .feedback.bad { background: rgba(15,23,42,0.75); border: 1px solid rgba(251,113,133,0.45); }
+  .fb-head { font-size: 1.12rem; font-weight: 800; margin-bottom: 12px; display: block; }
+  .fb-block {
+    border-radius: 12px; padding: 12px 14px; margin: 10px 0; line-height: 1.65;
+  }
+  .fb-keyword { background: rgba(56,189,248,0.12); border-left: 4px solid var(--accent-cyan); }
+  .fb-plain { background: rgba(167,139,250,0.12); border-left: 4px solid var(--accent-purple); }
+  .fb-trap { background: rgba(251,113,133,0.14); border-left: 4px solid var(--accent-rose); }
+  .fb-compare { background: rgba(251,191,36,0.12); border-left: 4px solid var(--accent-amber); color: #fef3c7; }
+  .fb-label { font-weight: 800; font-size: 0.92rem; display: block; margin-bottom: 4px; }
+  .fb-compare-list { margin: 4px 0 0; padding-left: 0; list-style: none; }
+  .fb-compare-list li { padding: 3px 0; }
+  details.more-reasons {
+    margin: 12px 0; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 10px 14px;
+  }
+  details.more-reasons summary { cursor: pointer; font-weight: 700; color: #cbd5f5; font-size: 0.92rem; }
+  details.more-reasons .reason-item { margin-top: 8px; font-size: 0.92rem; color: #cbd5f5; }
+
+  .hint-box {
+    background: rgba(251,191,36,0.12); border: 1px dashed rgba(251,191,36,0.5);
+    border-radius: 12px; padding: 11px 14px; margin: 10px 0 14px; color: #fde68a; line-height: 1.6;
+  }
 
   .form { display: grid; gap: 11px; }
   input, textarea, select {
     width: 100%; border: 1px solid rgba(255,255,255,0.18); border-radius: 10px;
     padding: 10px 12px; background: rgba(11,16,33,0.75); color: var(--text-main);
   }
-  textarea { min-height: 92px; }
+  textarea { min-height: 80px; }
   label { font-weight: 700; font-size: 0.9rem; color: #cbd5f5; }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .barrow { display: grid; grid-template-columns: 120px 1fr 56px; gap: 10px; align-items: center; margin: 12px 0; }
@@ -164,7 +205,7 @@
     .grid { grid-template-columns: 1fr; }
     .subject-grid { grid-template-columns: 1fr; }
     .hero { flex-direction: column; text-align: center; }
-    .planet { font-size: 4rem; }
+    .planet { font-size: 3.8rem; }
   }
 </style>
 </head>
@@ -191,7 +232,7 @@
       <div>
         <span class="pill" id="rankBadge">🚀 等級：星際實習生</span>
         <h1>嗨，<span id="displayName">探索者</span>！準備好升空了嗎？</h1>
-        <p>每一次解開謎題，都是為你的宇宙戰艦補充能量。<br>每天挑戰 25 題，從基礎星球一路航向宇宙指揮官！</p>
+        <p>不用一次背一大堆，每題只要抓到「一個破題關鍵字」就好。<br>答錯的題目會放進錯題本，陪你慢慢練到真的懂！</p>
       </div>
       <div class="planet">🌌</div>
     </div>
@@ -201,28 +242,30 @@
         <div class="card">
           <div class="row">
             <div>
-              <p class="title">今日星際任務</p>
-              <span class="muted small">目標 25 題，每題答對 +4 分（滿分 100 分）</span>
+              <p class="title">今日星際任務（以首次作答計算）</p>
+              <span class="muted small">目標 25 題，每題首答對 +4 分（滿分 100 分）</span>
             </div>
             <span class="pill green" id="missionStatus">進行中</span>
           </div>
           <div class="progress"><div class="fill" id="homebar"></div></div>
           <div class="row small">
             <b id="homecount">0 / 25 題</b>
-            <span class="muted">超過 25 題將解鎖額外鼓勵徽章！</span>
+            <span class="muted" id="retrySummaryText">錯題本目前有 0 題待複習</span>
           </div>
           <div class="stats">
-            <div class="stat"><b id="homescore">0</b><span class="small muted">今日得分</span></div>
-            <div class="stat"><b id="homecorrect">0</b><span class="small muted">今日答對</span></div>
-            <div class="stat"><b id="hometotal">0</b><span class="small muted">累計航行題數</span></div>
+            <div class="stat"><b id="homescore">0</b><span class="small muted">今日首答得分</span></div>
+            <div class="stat"><b id="homecorrect">0</b><span class="small muted">今日首答對</span></div>
+            <div class="stat"><b id="homewrongbook">0</b><span class="small muted">待複習錯題</span></div>
+            <div class="stat"><b id="hometotal">0</b><span class="small muted">累計題數</span></div>
           </div>
           <div class="actions">
-            <input id="studentNameInput" placeholder="輸入你的探索暱稱" style="max-width:200px">
+            <input id="studentNameInput" placeholder="輸入你的探索暱稱" style="max-width:190px">
             <button class="primary" onclick="saveNameAndStart()">出發去探索 🚀</button>
+            <button class="btn-amber" id="homeWrongBtn" onclick="quickStartWrongBook()" style="display:none">🔁 專攻我的錯題</button>
           </div>
         </div>
 
-        <h3 style="margin:24px 0 8px">選擇探索星系（自動依難度由易到難排列）</h3>
+        <h3 style="margin:24px 0 8px">選擇探索星系（自動優先出沒做過與基礎題）</h3>
         <div class="subject-grid">
           <button class="sub-card" onclick="quickStart('生物')">
             <span style="font-size:1.7rem">🌱</span>
@@ -245,8 +288,8 @@
       <div>
         <div class="card">
           <p class="title">🧭 AI 領航員複習提醒</p>
-          <p class="muted small">系統會自動偵測你最常答錯的概念，幫你精準補洞。</p>
-          <div class="tips" id="hometip">開始練習後，這裡會顯示你最需要複習的單元與注意事項。</div>
+          <p class="muted small">系統會自動記錄你最常卡關的觀念與求救題目。</p>
+          <div class="tips" id="hometip">開始練習後，這裡會顯示你最需要複習的單元與白話提醒。</div>
           <hr class="divider">
           <p class="small muted"><b>☁️ 雲端同步狀態：</b><span id="syncLabel">本機模式（未綁定 GAS 網址）</span></p>
         </div>
@@ -259,11 +302,12 @@
     <div class="grid">
       <div class="card">
         <div class="actions">
-          <select id="filter" style="max-width:140px" onchange="updateTopicOptions()">
+          <select id="filter" style="max-width:155px" onchange="updateTopicOptions()">
             <option value="全部科目">全部科目</option>
             <option value="生物">生物</option>
             <option value="理化">理化</option>
             <option value="地科">地科</option>
+            <option value="錯題本">🔁 只練錯題本</option>
           </select>
           <select id="topicFilter" style="max-width:160px">
             <option value="全部主題">全部主題</option>
@@ -274,10 +318,13 @@
       </div>
       <div class="card">
         <p class="title">🛰️ 任務即時儀表</p>
-        <p id="session" class="muted"></p>
+        <p id="session" class="muted" style="line-height:1.7"></p>
         <div class="tips small">
-          <b>智慧錯題重測機制：</b><br>
-          只要答錯某一題，系統會悄悄記下它，並在你<strong>再完成 5 題之後</strong>重新打亂選項順序出現，確定你真的懂了而不是背位置！
+          <b>跨日錯題本怎麼運作？</b><br>
+          答錯的題目會存進錯題本：<br>
+          1️⃣ <b>5 題後</b>自動打亂選項重測一次。<br>
+          2️⃣ 答對 1 次先算「暫時過關」，<b>隔天再答對 1 次</b>（連續答對 2 次）才算真正畢業！<br>
+          3️⃣ 看了詳解還是不懂，可以按 <b>「❓ 還是不懂」</b>，老師就會知道要親自教你哪一題。
         </div>
       </div>
     </div>
@@ -288,16 +335,18 @@
     <h2>學習足跡與星際戰績 📈</h2>
     <div class="grid">
       <div class="card">
-        <p class="title">各單元熟悉度與常錯概念分析</p>
+        <p class="title">各單元首答熟悉度分析</p>
         <div id="concepts"></div>
       </div>
       <div class="card">
         <p class="title">你的努力能量</p>
-        <div style="font-size:3.8rem;text-align:center" id="medalIcon">🌟</div>
-        <div id="progresssummary" style="line-height:1.8"></div>
+        <div style="font-size:3.5rem;text-align:center" id="medalIcon">🌟</div>
+        <div id="progresssummary" style="line-height:1.85"></div>
         <hr class="divider">
-        <div class="actions">
+        <div id="helpSummaryBox" class="small"></div>
+        <div class="actions" style="margin-top:14px">
           <button class="secondary" onclick="exportProgress()">下載學習紀錄 JSON</button>
+          <button class="secondary" onclick="exportWrongBook()">下載錯題本／求救清單</button>
         </div>
       </div>
     </div>
@@ -313,19 +362,19 @@
           <label>Google Apps Script 網頁應用程式網址 (/exec)</label>
           <input id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec">
           <div class="actions">
-            <button class="primary" onclick="saveGasUrl()">儲存網址並從雲端載入題庫</button>
+            <button class="primary" onclick="saveGasUrl()">儲存網址並同步最新題庫</button>
             <button class="secondary" onclick="pushBankToCloud()">將目前題庫同步上傳至試算表</button>
           </div>
           <p id="cloudStatus" class="small muted"></p>
         </div>
 
         <hr class="divider">
-        <p class="title">2. 匯入 Skill 分析完成的 JSON 題庫</p>
+        <p class="title">2. 匯入 v2 弱底友善 JSON 題庫（完全相容舊版格式）</p>
         <div class="warning small">
-          老師可先將考卷 PDF／掃描圖交給 AI Skill 分析轉成標準 JSON，核對無誤後點選下方按鈕一鍵匯入，系統會自動依「生物、理化、地科」與「主題」分類，並自動排除重複題目。
+          支援自動更新同題幹的新版解析！若老師重新優化了「破題關鍵字、白話解、選項糾偏、易混淆對比」，再次匯入或從雲端同步時，會自動覆蓋舊版說明，學生端立刻看到新版詳解。
         </div>
         <div class="actions" style="margin-top:12px">
-          <button class="secondary" onclick="downloadTemplate()">下載 JSON 標準範本</button>
+          <button class="secondary" onclick="downloadTemplate()">下載 v2 JSON 標準範本</button>
           <label class="primary" style="cursor:pointer">選擇 JSON 檔案匯入<input id="file" type="file" accept="application/json,.json" hidden onchange="importFile(event)"></label>
         </div>
         <p id="importstatus" class="small muted"></p>
@@ -342,10 +391,13 @@
           <label>四個選項（每行一個）<textarea id="opts"></textarea></label>
           <div class="row">
             <label style="flex:1">正確答案（1–4）<input id="answer" type="number" min="1" max="4"></label>
-            <label style="flex:2">核心概念<input id="concept" placeholder="例如：葉綠體與光合作用"></label>
+            <label style="flex:2">核心概念<input id="concept" placeholder="例如：葉綠體與粒線體"></label>
           </div>
-          <label>正確答案解析<textarea id="explanation"></textarea></label>
-          <label>各選項解析（每行一則，依原選項順序）<textarea id="reasons"></textarea></label>
+          <label>🎯 破題關鍵字（選填，重測時也可當作提示）<input id="keyword_hint" placeholder="例如：看到「光合作用」→ 找植物製造食物的綠色工廠"></label>
+          <label>🗣️ 白話解（選填，建議 1–2 句生活比喻）<textarea id="plain_explain" placeholder="例如：葉綠體像太陽能廚房…"></textarea></label>
+          <label>完整解析<textarea id="explanation"></textarea></label>
+          <label>各選項為何對／錯（每行一則，依原選項順序）<textarea id="reasons"></textarea></label>
+          <label>⚡ 易混淆速記／短口訣（選填，可用換行分隔兩項對比）<textarea id="compare_note" placeholder="葉綠體＝植物專屬、做食物（光合）&#10;粒線體＝動植物都有、產能量（呼吸）"></textarea></label>
           <label>常考注意事項／複習提醒<input id="tip" placeholder="例如：常考植物細胞與動物細胞的構造差異"></label>
           <button class="primary" onclick="addQuestion()">儲存題目</button>
         </div>
@@ -353,7 +405,7 @@
 
       <div class="card">
         <p class="title">題庫統計概況</p>
-        <p id="bankcount"></p>
+        <p id="bankcount" style="line-height:1.8"></p>
         <button class="secondary" onclick="exportBank()">匯出完整題庫 JSON</button>
       </div>
     </div>
@@ -361,58 +413,322 @@
 </main>
 
 <script>
-const raw = [
-  ['生物','細胞','生物體構造與功能的基本單位是？','細胞|器官|組織|系統','細胞是生物體構造及功能的基本單位；組織、器官與系統由細胞逐層組成。','常見考題會要求排列生物體組成層次：細胞→組織→器官→系統→個體。'],
-  ['生物','細胞','植物細胞中，主要進行光合作用的構造是？','葉綠體|粒線體|細胞膜|細胞壁','葉綠體含葉綠素，能進行光合作用；粒線體主要進行呼吸作用，細胞膜控制物質進出，細胞壁提供支持。','注意區分「葉綠體（光合作用）」與「粒線體（呼吸作用）」，是段考必考陷阱！'],
-  ['生物','光合作用','光合作用需要下列哪一項作為原料？','二氧化碳|氧氣|葡萄糖|蛋白質','光合作用利用二氧化碳與水製造醣類並釋出氧氣；葡萄糖是產物，蛋白質不是其直接原料。','口訣：原料是水與二氧化碳，產物是氧氣與葡萄糖。'],
-  ['生物','消化','澱粉主要分解成較小的哪類物質後供身體吸收？','葡萄糖|胺基酸|脂肪酸|維生素','澱粉最終分解為葡萄糖；胺基酸來自蛋白質，脂肪酸來自脂肪，維生素不是澱粉的分解產物。','三大養分對應小分子：澱粉→葡萄糖、蛋白質→胺基酸、脂質→脂肪酸與甘油。'],
-  ['生物','循環','人體負責將血液輸送到全身的器官是？','心臟|胃|腎臟|肺','心臟收縮推動血液循環；胃消化食物，腎臟過濾血液，肺進行氣體交換。','心臟是動力來源，血管則是輸送通道。'],
-  ['生物','呼吸','人體肺泡與微血管之間的氣體交換主要依靠？','擴散作用|光合作用|消化作用|蒸散作用','氣體沿濃度差擴散；其他選項不是肺泡氣體交換的機制。','氣體總是從高濃度處往低濃度處擴散。'],
-  ['生物','生態','生態系中的生產者通常是？','綠色植物|老虎|香菇|人類','綠色植物可經光合作用製造有機物；動物是消費者，香菇屬分解者。','香菇、細菌屬於分解者，不要誤選為生產者。'],
-  ['生物','遺傳','遺傳資訊主要儲存於哪一種物質？','DNA|水|氧氣|澱粉','DNA承載遺傳資訊；水、氧氣與澱粉並非主要遺傳物質。','染色體主要由 DNA 與蛋白質組成。'],
-  ['生物','植物運輸','植物根吸收的水分主要經由哪種組織向上運輸？','木質部|韌皮部|表皮|保衛細胞','木質部主要輸送水和礦物質；韌皮部運送養分，表皮與保衛細胞各有保護及調節功能。','口訣：「水木」（木質部運水）、「韌養」（韌皮部運養分）。'],
-  ['理化','物質','水在標準大氣壓下沸騰時，主要屬於何種變化？','物理變化|化學變化|燃燒|中和反應','沸騰只是狀態改變，仍是水；燃燒、中和是化學變化。','三態變化（熔化、汽化、凝固、凝結）皆屬於物理變化。'],
-  ['理化','密度','密度的計算方式為何？','質量除以體積|體積除以質量|質量加體積|質量乘體積','密度定義為質量除以體積，其他運算不符合定義。','公式 D = M / V，同一純物質密度固定。'],
-  ['理化','力與運動','物體受力平衡時，可能處於什麼狀態？','靜止或等速度直線運動|一定加速|一定轉彎|一定停止','合力為零時速度不變，可以靜止或等速度直線運動；加速與轉彎都代表速度改變。','這是牛頓第一運動定律（慣性定律）最常考的觀念！'],
-  ['理化','電路','串聯電路中某處斷路時，其他串聯燈泡通常會？','熄滅|更亮|不受影響|變成電池','串聯只有一條通路，斷路後電流無法流通；其他敘述不符。','串聯「一斷全斷」，並聯則「互不影響」。'],
-  ['理化','聲音','聲音無法在哪種環境中傳播？','真空|空氣|水|固體','聲音需要介質傳播；空氣、水及固體可作為介質。','聲速比較通常為：固體 > 液體 > 氣體，真空為 0。'],
-  ['理化','酸鹼','在一般室溫下，pH 值小於 7 的水溶液通常呈？','酸性|鹼性|中性|一定是純水','pH 小於 7 表示酸性；中性約為 7，鹼性大於 7。','pH 值越小代表酸性越強，[H⁺] 濃度越高。'],
-  ['理化','能量','高處的球因位置而具有的能量稱為？','重力位能|聲能|光能|電能','球因高度具有重力位能；聲、光、電能並非這裡描述的能量形式。','位能與高度有關，動能則與速度平方有關。'],
-  ['理化','熱','熱量自高溫物體傳向低溫物體，這描述的是？','熱傳遞|光合作用|蒸散作用|遺傳','熱量會因溫度差而傳遞；其他選項與此無關。','熱平衡時兩物體「溫度相等」，而非熱量相等。'],
-  ['理化','光','平面鏡成像時，像與物到鏡面的距離通常？','相等|像一定較遠|物一定較遠|無固定關係','平面鏡成像時像距等於物距，其餘選項不符合此規律。','平面鏡成像口訣：正立、等大、左右相反的虛像。'],
-  ['地科','地球運動','地球自轉主要造成下列哪種現象？','晝夜交替|四季更替|月相變化|地震','地球自轉造成晝夜交替；四季與公轉及地軸傾斜有關，月相與相對位置有關，地震與地殼活動有關。','自轉一圈約 24 小時造成晝夜；公轉一年加上地軸傾斜造成四季。'],
-  ['地科','月相','月相變化主要因為？','日地月相對位置改變|月球自己發光|地球每天遮住月球|雲的形狀改變','月相是月球受太陽照亮部分隨相對位置改變而呈現的視覺變化；月球不自行發光，也不是每天都被地球遮住。','注意區分「月相變化」與「月食（地球遮住太陽光）」的不同。'],
-  ['地科','天氣','測量氣溫常使用哪種儀器？','溫度計|雨量計|風向計|氣壓計','溫度計量氣溫；其餘分別量降雨、風向和氣壓。','氣壓計用來測大氣壓力，晴天通常高氣壓、陰雨多為低氣壓。'],
-  ['地科','水循環','液態水變成水蒸氣稱為？','蒸發|凝結|凝固|熔化','蒸發是液態變氣態；凝結相反，凝固是液變固，熔化是固變液。','雲和霧都是水蒸氣「凝結」成小水滴或小冰晶形成的。'],
-  ['地科','板塊','臺灣地震活動頻繁，主要與什麼有關？','板塊交界活動|月球發光|海水顏色|地球磁極顏色','臺灣位在板塊交界附近，板塊運動使地震頻繁；其餘不是主要原因。','臺灣位於歐亞板塊與菲律賓海板塊的聚合交界處。'],
-  ['地科','岩石','岩漿冷卻凝固後形成哪類岩石？','火成岩|沉積岩|變質岩|化石','岩漿冷凝形成火成岩；沉積岩由沉積物形成，變質岩由既有岩石變質，化石是生物遺留證據。','化石通常只會出現在「沉積岩」中。'],
-  ['地科','太陽系','太陽系中會自行發光的恆星是？','太陽|地球|月球|木星','太陽是恆星，會自行發光；地球與木星是行星，月球是衛星。','八大行星依距離由近到遠：水、金、地、火、木、土、天、海。'],
-  ['地科','天氣','水蒸氣冷卻形成小水滴的過程稱為？','凝結|蒸發|熔化|昇華','凝結是氣態變液態；蒸發是液變氣，熔化是固變液，昇華是固直接變氣。','遇到冷飲料杯壁外的水珠，就是空氣中水蒸氣凝結。'],
-  ['地科','地層','未受擾動的沉積地層通常哪一層較古老？','下層|上層|都一樣老|顏色最深者','地層未受擾動時通常先沉積者在下方；顏色深淺不能直接決定年代。','這是地質學中的「疊置定律」，但若有斷層倒轉則需另外判斷。']
+// ========== 示範題庫（已全面升級為 v2 弱底友善五段式解析格式） ==========
+const defaults = [
+  {
+    id: 'demo0', subject: '生物', topic: '細胞', concept: '生物體組成層次', difficulty: 1,
+    stem: '生物體構造與功能的基本單位是？',
+    options: ['細胞', '器官', '組織', '系統'], answer: 0,
+    keyword_hint: '看到「最基本單位」→ 找「最小、排在最前面」的那一個',
+    plain_explain: '細胞就像盖房子時「最小的一塊磚頭」，很多磚頭疊成牆（組織），牆組合成房間（器官），最後變成一棟房子（個體）。',
+    explanation: '細胞是生物體構造與功能的基本單位；組織、器官與系統都是由細胞逐層組成。',
+    reasons: [
+      '正確！細胞是生物體最小、最基本的單位。',
+      '器官是由多種「組織」組合而成的（例如心臟、胃），比細胞大很多。',
+      '組織是由許多功能相似的「細胞」集合而成，不是最小單位。',
+      '系統是由多個「器官」一起合作（例如消化系統），層次最大。'
+    ],
+    compare_note: '由小到大順序：細胞 → 組織 → 器官 → 系統 → 個體',
+    tip: '植物沒有「系統」這個層次，只到器官就直接變成個體！'
+  },
+  {
+    id: 'demo1', subject: '生物', topic: '細胞', concept: '葉綠體與粒線體', difficulty: 1,
+    stem: '植物細胞中，主要進行光合作用的構造是？',
+    options: ['葉綠體', '粒線體', '細胞膜', '細胞壁'], answer: 0,
+    keyword_hint: '看到「光合作用」→ 找「植物用來曬太陽做食物的綠色工廠」',
+    plain_explain: '葉綠體像「太陽能廚房」，只有植物有，專門曬太陽做食物；粒線體像「發電廠」，動植物都有，負責產生能量。',
+    explanation: '葉綠體含葉綠素，能進行光合作用；粒線體主要進行呼吸作用，細胞膜控制物質進出，細胞壁提供支持。',
+    reasons: [
+      '正確！葉綠體含葉綠素，是植物進行光合作用的構造。',
+      '粒線體是「發電廠」，負責呼吸作用產生能量，不是光合作用。',
+      '細胞膜像「警衛室」，控制物質進出細胞，不會做光合作用。',
+      '細胞壁像「外牆」，負責保護與支持細胞形狀。'
+    ],
+    compare_note: '葉綠體＝植物專屬、綠色、做食物（光合作用）\n粒線體＝動植物都有、發電廠（呼吸作用）',
+    tip: '動物沒有葉綠體，但動植物都有粒線體！'
+  },
+  {
+    id: 'demo2', subject: '生物', topic: '光合作用', concept: '光合作用原料與產物', difficulty: 1,
+    stem: '光合作用需要下列哪一項作為原料？',
+    options: ['二氧化碳', '氧氣', '葡萄糖', '蛋白質'], answer: 0,
+    keyword_hint: '題目問「原料（要放進去煮的）」還是「產物（做出來的）」？這題問原料',
+    plain_explain: '植物像小廚師：吸進「二氧化碳＋水」，照太陽煮一煮，做出「葡萄糖（食物）」並放出我們需要的「氧氣」。',
+    explanation: '光合作用利用二氧化碳與水製造葡萄糖並釋出氧氣；葡萄糖與氧氣都是產物。',
+    reasons: [
+      '正確！植物吸收空氣中的二氧化碳和水作為原料。',
+      '氧氣是光合作用「做完放出來」的產物，不是原料喔。',
+      '葡萄糖是光合作用「製造出來」的食物（產物），不是原料。',
+      '蛋白質不是光合作用直接使用的原料。'
+    ],
+    compare_note: '原料（放進去）：水 ＋ 二氧化碳\n產物（做出來）：葡萄糖 ＋ 氧氣',
+    tip: '常考反問：「光合作用會產生什麼？」答案才是氧氣和葡萄糖。'
+  },
+  {
+    id: 'demo3', subject: '生物', topic: '消化', concept: '養分分解對照', difficulty: 2,
+    stem: '澱粉主要分解成較小的哪類物質後供身體吸收？',
+    options: ['葡萄糖', '胺基酸', '脂肪酸', '維生素'], answer: 0,
+    keyword_hint: '看到「澱粉（飯、麵）」→ 想到吃起來甜甜的「葡萄糖」',
+    plain_explain: '大分子食物吸收不了，要剪成最小塊：米飯（澱粉）剪成葡萄糖，肉蛋（蛋白質）剪成胺基酸，油（脂質）剪成脂肪酸和甘油。',
+    explanation: '澱粉最終分解為葡萄糖；胺基酸來自蛋白質，脂肪酸來自脂質。',
+    reasons: [
+      '正確！澱粉分解成最小的葡萄糖，小腸才能吸收。',
+      '胺基酸是「蛋白質（肉、蛋、豆）」分解後的結果。',
+      '脂肪酸是「脂質（油、肥肉）」分解後的結果。',
+      '維生素本來就很小，不需要被澱粉酵素分解。'
+    ],
+    compare_note: '澱粉 → 葡萄糖\n蛋白質 → 胺基酸\n脂質 → 脂肪酸＋甘油',
+    tip: '口訣：「澱葡、蛋胺、脂酸油」。'
+  },
+  {
+    id: 'demo4', subject: '生物', topic: '生態', concept: '生產者與分解者', difficulty: 1,
+    stem: '生態系中的生產者通常是？',
+    options: ['綠色植物', '老虎', '香菇', '人類'], answer: 0,
+    keyword_hint: '「生產者」＝不用吃別人，自己會做食物的生物',
+    plain_explain: '只有綠色植物會靠太陽自己做便當（光合作用），所以叫生產者；動物吃別人叫消費者；香菇、細菌專門幫忙打掃屍體，叫分解者。',
+    explanation: '綠色植物可經光合作用製造有機物；老虎與人類是消費者，香菇屬分解者。',
+    reasons: [
+      '正確！綠色植物能自行行光合作用製造養分。',
+      '老虎要捕食其他動物，屬於「消費者」。',
+      '香菇沒有葉綠素，不會做光合作用！它是負責分解落葉的「分解者」。',
+      '人類需要吃其他生物維生，屬於「消費者」。'
+    ],
+    compare_note: '生產者＝綠色植物\n分解者＝香菇、黴菌、細菌',
+    tip: '最常考的陷阱就是「香菇」——長在土裡但不是植物，是分解者！'
+  },
+  {
+    id: 'demo5', subject: '生物', topic: '植物運輸', concept: '木質部與韌皮部', difficulty: 2,
+    stem: '植物根吸收的水分主要經由哪種組織向上運輸？',
+    options: ['木質部', '韌皮部', '表皮', '保衛細胞'], answer: 0,
+    keyword_hint: '看到「運輸水分」→ 立刻唸口訣「水木」',
+    plain_explain: '植物體內有兩條水管：「木質部」專送水和礦物質（只往上）；「韌皮部」專送葉子做出來的糖（上下都能送）。',
+    explanation: '木質部主要輸送水與礦物質；韌皮部運送養分（糖類）。',
+    reasons: [
+      '正確！木質部專門把水分從根部往上運送到葉子。',
+      '韌皮部運送的是「養分（糖）」，不是水分喔。',
+      '表皮細胞像皮膚一樣只負責保護，不是水管。',
+      '保衛細胞負責開關氣孔，控制水蒸氣進出，不是運輸水管。'
+    ],
+    compare_note: '木質部＝運水（只能往上），靠內側\n韌皮部＝運養分（上下皆可），靠外側',
+    tip: '口訣：「水木（內）、韌養（外）」。'
+  },
+  {
+    id: 'demo6', subject: '理化', topic: '物質變化', concept: '物理變化與化學變化', difficulty: 1,
+    stem: '水在標準大氣壓下沸騰變成水蒸氣，主要屬於何種變化？',
+    options: ['物理變化', '化學變化', '燃燒反應', '中和反應'], answer: 0,
+    keyword_hint: '判斷只有一招：變化後「有沒有變成新物質」？',
+    plain_explain: '水煮沸變水蒸氣，只是從液體變氣體，本質「還是水」，沒有變成另一種東西，所以是物理變化。',
+    explanation: '沸騰屬於汽化（三態變化），沒有產生新物質，因此屬於物理變化。',
+    reasons: [
+      '正確！只是狀態改變，還是水，沒有產生新物質。',
+      '化學變化一定要產生「新物質」（如燃燒、生鏽），水沸騰還是水。',
+      '燃燒是物質和氧氣劇烈反應產生新物質，水不會燃燒。',
+      '中和反應是「酸＋鹼 → 鹽＋水」，和煮水沸騰無關。'
+    ],
+    compare_note: '物理變化＝沒新物質（三態變化、折紙、溶解）\n化學變化＝有新物質（燃燒、生鏽、變質）',
+    tip: '熔化、凝固、汽化、沸騰、凝結、昇華，全部都是物理變化！'
+  },
+  {
+    id: 'demo7', subject: '理化', topic: '密度', concept: '密度公式', difficulty: 1,
+    stem: '密度的計算方式為何？',
+    options: ['質量除以體積', '體積除以質量', '質量加體積', '質量乘體積'], answer: 0,
+    keyword_hint: '記住單位：g / cm³ → 上面放克（質量），下面放體積',
+    plain_explain: '密度就是「同樣一立方公分有多重（有多擠）」，所以拿總重量（質量）去平分總空間（體積）。',
+    explanation: '密度定義為單位體積的質量，公式 D = M / V。',
+    reasons: [
+      '正確！D = M ÷ V（質量除以體積）。',
+      '顛倒了！質量要在分子（被除數），體積在分母（除數）。',
+      '不同單位（公克和立方公分）不能直接相加。',
+      '質量乘以體積不是密度的定義。'
+    ],
+    compare_note: '公式：D = M / V（密度 ＝ 質量 ÷ 體積）\n口訣：「密室逃脫（密＝M÷V，心形切一半）」',
+    tip: '同一種純物質，不管切大塊還是小塊，密度都不會改變！'
+  },
+  {
+    id: 'demo8', subject: '理化', topic: '力與運動', concept: '受力平衡與慣性定律', difficulty: 2,
+    stem: '物體受力平衡（合力為零）時，可能處於什麼狀態？',
+    options: ['靜止或等速度直線運動', '一定加速', '一定轉彎', '一定停止'], answer: 0,
+    keyword_hint: '看到「合力為零」→ 代表「速度完全不改變」',
+    plain_explain: '合力為零時，原本靜止就繼續不動，原本在直線跑就繼續用「一樣的速度」直直跑，不會變快、不會變慢、也不會轉彎。',
+    explanation: '依據牛頓第一運動定律（慣性定律），合力為零時加速度為零，物體保持靜止或等速度直線運動。',
+    reasons: [
+      '正確！速度不變只有兩種可能：靜止，或是等速度直線運動。',
+      '要「加速」必須有不為零的合力去推它。',
+      '要「轉彎」代表運動方向改變，一定需要外力（合力不為零）。',
+      '不一定停止！原本就在移動的物體會繼續等速度前進。'
+    ],
+    compare_note: '合力 ＝ 0 → 靜止 OR 等速度直線運動\n合力 ≠ 0 → 加速、減速 OR 轉彎',
+    tip: '只要題目出現「轉彎」或「等速率圓周運動」，合力就絕對不是零！'
+  },
+  {
+    id: 'demo9', subject: '理化', topic: '電路', concept: '串聯與並聯特性', difficulty: 1,
+    stem: '串聯電路中某處斷路時，其他串聯燈泡通常會？',
+    options: ['熄滅', '更亮', '不受影響', '變成電池'], answer: 0,
+    keyword_hint: '串聯就像「單行道」，只要中間斷了一截，整條路都過不去',
+    plain_explain: '串聯只有「唯一一條電線」，其中一顆燈泡壞掉就像橋斷了，電流過不去，全部燈泡一起暗掉。',
+    explanation: '串聯電路只有一條迴路，任何一處斷路都會導致整體電流中斷而熄滅。',
+    reasons: [
+      '正確！串聯只有一條通路，一斷全斷。',
+      '斷路後根本沒有電流經過，不會更亮。',
+      '「不受影響」是「並聯」的特性，因為並聯還有別條路可以走。',
+      '燈泡是消耗電能的，不會變成電池。'
+    ],
+    compare_note: '串聯＝單行道（一斷全斷）\n並聯＝多條路（互不影響）',
+    tip: '家裡的電器和插座都是「並聯」，所以關掉電燈時電視不會跟著關。'
+  },
+  {
+    id: 'demo10', subject: '理化', topic: '聲音', concept: '聲音傳播介質', difficulty: 1,
+    stem: '聲音無法在哪種環境中傳播？',
+    options: ['真空', '空氣', '水', '固體'], answer: 0,
+    keyword_hint: '聲音要靠「東西震動」才能傳，沒東西的地方就傳不出去',
+    plain_explain: '聲音就像在人群中傳話，需要空氣、水或固體當「幫手（介質）」。外太空是真空，什麼都沒有，所以再大聲也聽不到。',
+    explanation: '聲音是力學波，必須依賴介質傳播，在真空中無法傳播（速度為 0）。',
+    reasons: [
+      '正確！真空沒有任何物質（介質），聲音無法傳遞。',
+      '平常講話就是靠空氣傳聲，速度約 340 m/s。',
+      '聲音可以在水裡傳播，而且比在空氣中還快！',
+      '固體（如鐵軌、桌面）傳聲速度最快。'
+    ],
+    compare_note: '聲速快慢：固體 > 液體 > 氣體 > 真空（＝0）',
+    tip: '注意和「光」相反！光在真空中跑最快，聲音在真空中跑不動。'
+  },
+  {
+    id: 'demo11', subject: '理化', topic: '酸鹼', concept: 'pH 值與酸鹼性', difficulty: 1,
+    stem: '在一般室溫（25℃）下，pH 值小於 7 的水溶液通常呈？',
+    options: ['酸性', '鹼性', '中性', '一定是純水'], answer: 0,
+    keyword_hint: '以「7」當中間界線：小於 7 是酸、大於 7 是鹼',
+    plain_explain: '把 pH 想像成酸鹼尺：7 是不酸不鹼的純水；數字「越小」越酸（像檸檬汁 pH 2），數字「越大」越鹼（像肥皂水 pH 9）。',
+    explanation: '在 25℃ 下，pH < 7 為酸性，pH = 7 為中性，pH > 7 為鹼性。',
+    reasons: [
+      '正確！pH 值小於 7 代表水溶液呈酸性。',
+      '鹼性是 pH 值「大於 7」喔。',
+      '中性（如純水）的 pH 值「等於 7」。',
+      '純水在 25℃ 時是中性（pH = 7），不是小於 7。'
+    ],
+    compare_note: 'pH < 7：酸性（數字越小越酸）\npH = 7：中性\npH > 7：鹼性（數字越大越鹼）',
+    tip: 'pH 越小，氫離子 [H⁺] 濃度越高，千萬不要看成數字越大越酸！'
+  },
+  {
+    id: 'demo12', subject: '地科', topic: '地球運動', concept: '自轉與公轉', difficulty: 1,
+    stem: '地球自轉主要造成下列哪種現象？',
+    options: ['晝夜交替', '四季更替', '月相變化', '地震'], answer: 0,
+    keyword_hint: '看時間週期：「一天（24 小時）」的變化通常是自轉，「一年」是公轉',
+    plain_explain: '地球自己原地轉一圈要一天（24 小時），面向太陽就是白天，背向太陽就是晚上，所以自轉造成「晝夜交替」。',
+    explanation: '地球自轉造成太陽東升西落與晝夜交替；公轉搭配地軸傾斜則造成四季更替。',
+    reasons: [
+      '正確！地球自轉一圈約 24 小時，造成白天與黑夜交替。',
+      '四季更替是地球「公轉」繞太陽＋「地軸傾斜」造成的。',
+      '月相變化是月球繞地球公轉，日地月相對位置改變造成的。',
+      '地震是地下板塊運動釋放能量造成的。'
+    ],
+    compare_note: '地球自轉（1天）→ 晝夜交替、太陽東升西落\n地球公轉（1年＋地軸傾斜）→ 四季更替、晝夜長短變化',
+    tip: '如果題目問「為什麼會有四季？」記得一定要同時選「公轉」和「地軸傾斜」！'
+  },
+  {
+    id: 'demo13', subject: '地科', topic: '月相', concept: '月相成因', difficulty: 1,
+    stem: '月相變化（圓缺變化）主要是因為什麼？',
+    options: ['日地月相對位置改變', '月球自己發光', '地球每天遮住月球', '雲的形狀改變'], answer: 0,
+    keyword_hint: '先區分「每個月都有的月圓月缺」vs「久久一次的月食」',
+    plain_explain: '月球自己不會發光，只像一面大鏡子反射陽光。它繞著地球轉一圈，我們從不同角度看它被照亮的那一半，就會看到彎月、半月或滿月。',
+    explanation: '月相變化是因為月球公轉造成日、地、月三者相對位置改變，使地球觀察到的受光面積不同。',
+    reasons: [
+      '正確！因為日、地、月三者角度不斷變化，我們看到亮面的比例就不同。',
+      '月球是衛星，不會自己發光，是反射太陽光。',
+      '地球擋住太陽光讓月球變暗叫做「月食」，不是平常每天的月相變化！',
+      '雲只會暫時遮住視線，不會造成規律的農曆初一到十五圓缺。'
+    ],
+    compare_note: '月相變化＝日地月相對位置改變（每月循環）\n月食＝地球影子遮住月球（偶爾滿月時發生）',
+    tip: '最愛考的陷阱選項就是「地球遮住月球」，那是月食，不是月相！'
+  },
+  {
+    id: 'demo14', subject: '地科', topic: '板塊', concept: '臺灣地震原因', difficulty: 1,
+    stem: '臺灣地震活動頻繁，主要與什麼有關？',
+    options: ['板塊交界活動', '月球發光', '海水顏色', '天氣變化'], answer: 0,
+    keyword_hint: '只要問「臺灣為什麼多地震、多高山」→ 直接找「板塊」',
+    plain_explain: '臺灣剛好卡在兩塊巨大的拼圖（歐亞板塊、菲律賓海板塊）中間，兩塊拼圖一直互相擠壓碰撞，所以我們常常地震，也擠出中央山脈。',
+    explanation: '臺灣位於歐亞板塊與菲律賓海板塊的聚合性交界處，地殼活動頻繁導致地震多。',
+    reasons: [
+      '正確！板塊互相推擠累積能量，斷層滑動就會發生地震。',
+      '月球不會自己發光，也不會直接造成地震。',
+      '海水顏色與地震無關。',
+      '天氣是「大氣圈」現象，地震是「地殼內部」活動，兩者無關。'
+    ],
+    compare_note: '臺灣交界板塊：歐亞板塊 ＋ 菲律賓海板塊（聚合／互相推擠）',
+    tip: '看到「颱風／豪雨」是天氣；看到「地震／中央山脈」是板塊！'
+  },
+  {
+    id: 'demo15', subject: '地科', topic: '岩石', concept: '三大岩類形成', difficulty: 1,
+    stem: '岩漿冷卻凝固後形成哪類岩石？',
+    options: ['火成岩', '沉積岩', '變質岩', '化石'], answer: 0,
+    keyword_hint: '看到「岩漿、冷卻、火山」→ 找跟「火」有關的岩石',
+    plain_explain: '岩漿超級燙，冷卻變硬就是「火成岩」（如花岡岩、玄武岩）；泥沙壓扁變成「沉積岩」；被高溫高壓烤改性質的就是「變質岩」。',
+    explanation: '岩漿冷凝形成火成岩；沉積岩由沉積物壓密膠結而成；變質岩由既有岩石經高溫高壓變質而成。',
+    reasons: [
+      '正確！岩漿冷卻後形成火成岩。',
+      '沉積岩是泥沙、礫石一層層堆疊壓硬形成的，裡面才容易有化石。',
+      '變質岩是原本的岩石再受到「高溫高壓」改變性質形成的（如大理岩）。',
+      '化石是古代生物的遺骸或痕跡，不是岩石種類。'
+    ],
+    compare_note: '火成岩＝岩漿冷卻\n沉積岩＝泥沙堆積（易含化石）\n變質岩＝高溫高壓改變',
+    tip: '問「哪一種岩石最容易找到化石？」一律選「沉積岩」！'
+  }
 ];
 
-const defaults = raw.map((r, i) => ({
-  id: 'demo' + i, subject: r[0], topic: r[1], concept: r[1],
-  stem: r[2], options: r[3].split('|'), answer: 0,
-  explanation: r[4], reasons: [], tip: r[5], difficulty: Math.floor((i % 9) / 3) + 1
-}));
-
+// ========== 狀態與持久化儲存 ==========
 let custom = JSON.parse(localStorage.getItem('scienceBank') || '[]');
 let history = JSON.parse(localStorage.getItem('scienceHistory') || '[]');
+let wrongBook = JSON.parse(localStorage.getItem('scienceWrongBook') || '{}'); // { stemKey: { q, wrongCount, streak, nextReviewDay, needHelp, lastWrongDay } }
 let studentName = localStorage.getItem('scienceStudentName') || '探索者';
 let gasUrl = localStorage.getItem('scienceGasUrl') || '';
-let pool = [], retry = [], current = null, order = [], answered = false, sessionCount = 0;
+
+let pool = [];
+let sessionRetry = []; // 當前練習中 5 題後自動重測佇列
+let current = null;
+let order = [];
+let answered = false;
+let sessionCount = 0;
+let currentHintOpen = false;
+let lastChosenOrigIdx = -1;
 
 const $ = id => document.getElementById(id);
-const bank = () => [...defaults, ...custom];
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
-function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+const addDays = (dateStr, days) => {
+  const d = new Date(dateStr + 'T00:00:00+08:00');
+  d.setDate(d.getDate() + days);
+  return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
+};
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 
-function getRank(total) {
-  if (total >= 200) return '👑 宇宙指揮官';
-  if (total >= 100) return '🌟 銀河探索者';
-  if (total >= 50)  return '🛸 行星巡航員';
-  if (total >= 25)  return '🛰️ 軌道領航員';
+// 合併示範題與自建／雲端題庫：同題幹時，自建／雲端版本會覆蓋示範題（確保新版詳解一定生效！）
+function bank() {
+  const map = new Map();
+  defaults.forEach(q => map.set(q.stem.trim(), q));
+  custom.forEach(q => map.set(q.stem.trim(), q));
+  return [...map.values()];
+}
+
+function saveWrongBook() {
+  localStorage.setItem('scienceWrongBook', JSON.stringify(wrongBook));
+}
+function saveBank() {
+  localStorage.setItem('scienceBank', JSON.stringify(custom));
+  render();
+}
+
+function getWrongBookList() {
+  return Object.values(wrongBook);
+}
+function getDueWrongBookList() {
+  const t = today();
+  return Object.values(wrongBook).filter(item => item.needHelp || item.nextReviewDay <= t);
+}
+
+function getRank(firstTotal) {
+  if (firstTotal >= 200) return '👑 宇宙指揮官';
+  if (firstTotal >= 100) return '🌟 銀河探索者';
+  if (firstTotal >= 50)  return '🛸 行星巡航員';
+  if (firstTotal >= 25)  return '🛰️ 軌道領航員';
   return '🚀 星際實習生';
 }
 
@@ -427,22 +743,31 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.da
 function saveNameAndStart() {
   const v = $('studentNameInput').value.trim();
   if (v) { studentName = v; localStorage.setItem('scienceStudentName', v); }
-  if (gasUrl) {
+  // 同日同學生防重複洗版登入通知
+  const loginKey = `${today()}_${studentName}`;
+  if (gasUrl && localStorage.getItem('scienceLastLoginKey') !== loginKey) {
+    localStorage.setItem('scienceLastLoginKey', loginKey);
     fetch(gasUrl, {
-      method: 'POST',
-      mode: 'no-cors',
+      method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         action: 'logLogin',
         student: studentName,
-        device: navigator.userAgent.includes('Mobile') ? '手機/平板' : '電腦'
+        device: /Mobile|Android|iPhone|iPad/i.test(navigator.userAgent) ? '手機/平板' : '電腦'
       })
     }).catch(() => {});
   }
   show('quiz');
 }
+
 function quickStart(sub) {
   $('filter').value = sub;
+  updateTopicOptions();
+  show('quiz');
+  start();
+}
+function quickStartWrongBook() {
+  $('filter').value = '錯題本';
   updateTopicOptions();
   show('quiz');
   start();
@@ -450,6 +775,10 @@ function quickStart(sub) {
 
 function updateTopicOptions() {
   const sub = $('filter').value;
+  if (sub === '錯題本') {
+    $('topicFilter').innerHTML = `<option value="全部主題">全部錯題</option>`;
+    return;
+  }
   const topics = [...new Set(bank().filter(q => sub === '全部科目' || q.subject === sub).map(q => q.topic))];
   $('topicFilter').innerHTML = `<option value="全部主題">全部主題</option>` + topics.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
 }
@@ -459,25 +788,41 @@ function render() {
   $('studentNameInput').value = studentName === '探索者' ? '' : studentName;
   $('gasUrl').value = gasUrl;
   $('syncLabel').textContent = gasUrl ? '已連結 Google 試算表' : '本機模式（未綁定 GAS 網址）';
-  $('rankBadge').textContent = '等級：' + getRank(history.length);
 
-  const day = history.filter(x => x.day === today());
-  const correct = day.filter(x => x.correct).length;
-  $('homebar').style.width = Math.min(100, day.length / 25 * 100) + '%';
-  $('homecount').textContent = `${day.length} / 25 題`;
-  $('homescore').textContent = correct * 4;
-  $('homecorrect').textContent = correct;
-  $('hometotal').textContent = history.length;
-  $('missionStatus').textContent = day.length >= 25 ? '🎉 今日已達標' : '進行中';
+  const firstHistory = history.filter(x => !x.is_retry);
+  const dayFirst = firstHistory.filter(x => x.day === today());
+  const dayFirstCorrect = dayFirst.filter(x => x.correct).length;
+  const wbCount = getWrongBookList().length;
+  const helpItems = getWrongBookList().filter(x => x.needHelp);
+
+  $('rankBadge').textContent = '等級：' + getRank(firstHistory.length);
+  $('homebar').style.width = Math.min(100, dayFirst.length / 25 * 100) + '%';
+  $('homecount').textContent = `${dayFirst.length} / 25 題`;
+  $('homescore').textContent = dayFirstCorrect * 4;
+  $('homecorrect').textContent = dayFirstCorrect;
+  $('homewrongbook').textContent = wbCount;
+  $('hometotal').textContent = firstHistory.length;
+  $('missionStatus').textContent = dayFirst.length >= 25 ? '🎉 今日已達標' : '進行中';
+
+  $('retrySummaryText').textContent = wbCount > 0
+    ? `錯題本有 ${wbCount} 題（含 ${helpItems.length} 題標記求救）`
+    : '錯題本目前是空的，繼續保持！';
+  $('homeWrongBtn').style.display = wbCount > 0 ? 'inline-block' : 'none';
+  if (wbCount > 0) $('homeWrongBtn').textContent = `🔁 專攻我的錯題（${wbCount}）`;
 
   const b = bank();
   const cBio = b.filter(x => x.subject === '生物').length;
   const cPhy = b.filter(x => x.subject === '理化').length;
   const cEar = b.filter(x => x.subject === '地科').length;
-  $('bankcount').innerHTML = `總題數：<b>${b.length}</b> 題<br>🌱 生物：${cBio} 題｜⚗️ 理化：${cPhy} 題｜🌏 地科：${cEar} 題<br><span class="small muted">（示範 ${defaults.length} 題，自建／匯入 ${custom.length} 題）</span>`;
+  const v2Count = b.filter(x => x.keyword_hint || x.plain_explain || x.compare_note).length;
+  $('bankcount').innerHTML =
+    `總題數：<b>${b.length}</b> 題（含 v2 弱底詳解：<b>${v2Count}</b> 題）<br>` +
+    `🌱 生物：${cBio} 題｜⚗️ 理化：${cPhy} 題｜🌏 地科：${cEar} 題<br>` +
+    `<span class="small muted">（內建示範 ${defaults.length} 題，自建／雲端 ${custom.length} 題）</span>`;
 
+  // 弱點統計（以首答紀錄計算真實掌握度）
   const map = {};
-  history.forEach(x => {
+  firstHistory.forEach(x => {
     const k = `${x.subject}｜${x.topic}`;
     map[k] ??= { n: 0, w: 0, tip: x.tip || '' };
     map[k].n++;
@@ -487,9 +832,9 @@ function render() {
 
   if (sorted.length && sorted[0][1].w > 0) {
     const [topKey, topVal] = sorted[0];
-    $('hometip').innerHTML = `⚠️ 你目前在 <b>「${esc(topKey)}」</b> 最容易卡關（答錯 ${topVal.w} 次）。<br>${topVal.tip ? '💡 提醒：' + esc(topVal.tip) : '建議重新閱讀這個單元的課本概念並注意題幹關鍵字！'}`;
+    $('hometip').innerHTML = `⚠️ 你目前在 <b>「${esc(topKey)}」</b> 最容易卡關（首答錯 ${topVal.w} 次）。<br>${topVal.tip ? '💡 提醒：' + esc(topVal.tip) : '建議先用「專攻我的錯題」慢慢看白話解！'}`;
   } else {
-    $('hometip').textContent = '開始練習後，這裡會顯示你的複習方向與常考重點提醒。';
+    $('hometip').textContent = '開始練習後，這裡會顯示你最需要複習的單元與重點口訣。';
   }
 
   $('concepts').innerHTML = sorted.length ? sorted.map(([k, v]) => {
@@ -500,54 +845,103 @@ function render() {
         <div class="progress" style="margin:0"><div class="fill" style="width:${rate}%"></div></div>
         <span class="small">${rate}%</span>
       </div>
-      <p class="small muted" style="margin:2px 0 12px">${v.w ? `答錯 ${v.w} 次，建議優先複習此單元${v.tip ? '（提醒：' + esc(v.tip) + '）' : ''}` : '表現超棒！試著挑戰更高難度！'}</p>
+      <p class="small muted" style="margin:2px 0 12px">${v.w ? `首答錯 ${v.w} 次（共 ${v.n} 題）${v.tip ? '・提醒：' + esc(v.tip) : ''}` : '表現超棒！試著挑戰其他單元！'}</p>
     `;
   }).join('') : '<p class="muted">還沒有練習紀錄，快去開啟你的第一場星際探索吧！</p>';
 
-  $('progresssummary').innerHTML = `
-    目前稱號：<b>${getRank(history.length)}</b><br>
-    累計航行題數：<b>${history.length}</b> 題<br>
-    今日完成題數：<b>${day.length}</b> / 25 題<br>
-    今日獲得分數：<b>${correct * 4}</b> 分<br>
-    ${day.length >= 25 ? '<br><span class="pill green">🎉 太強了！完成今日目標還願意繼續練習，你的毅力超越銀河系！</span>' : '<br><span class="muted small">每完成 1 題都在累積能量，加油！</span>'}
-  `;
-  $('session').textContent = `本次連續作答：${sessionCount} 題｜今日進度：${day.length} / 25 題｜待重測錯題：${retry.length} 題`;
+  const dayRetry = history.filter(x => x.day === today() && x.is_retry);
+  $('progresssummary').innerHTML =
+    `目前稱號：<b>${getRank(firstHistory.length)}</b><br>` +
+    `累計首答題數：<b>${firstHistory.length}</b> 題<br>` +
+    `今日首答進度：<b>${dayFirst.length}</b> / 25 題（對 ${dayFirstCorrect} 題）<br>` +
+    `今日錯題訂正：<b>${dayRetry.length}</b> 題<br>` +
+    `目前錯題本：<b>${wbCount}</b> 題`;
+
+  $('helpSummaryBox').innerHTML = helpItems.length
+    ? `<div class="fb-block fb-trap"><span class="fb-label">🙋 標記「還是不懂」需老師講解（${helpItems.length} 題）：</span>` +
+      helpItems.map(h => `<div class="small" style="margin:4px 0">• [${esc(h.q.subject)}・${esc(h.q.concept || h.q.topic)}] ${esc(h.q.stem)}</div>`).join('') +
+      `</div>`
+    : `<p class="muted small">目前沒有標記「還是不懂」的題目。</p>`;
+
+  $('session').innerHTML =
+    `本次連續作答：<b>${sessionCount}</b> 題<br>` +
+    `今日首答進度：<b>${dayFirst.length} / 25</b> 題<br>` +
+    `本輪待重測：<b>${sessionRetry.length}</b> 題<br>` +
+    `跨日錯題本：<b>${wbCount}</b> 題`;
 }
 
+// ========== 出題與排序（弱底友善：未做過與到期錯題優先） ==========
 function start() {
   const f = $('filter').value;
   const tf = $('topicFilter').value;
+  sessionRetry = [];
+  sessionCount = 0;
+  current = null;
+
+  if (f === '錯題本') {
+    const due = getDueWrongBookList();
+    const rest = getWrongBookList().filter(item => !due.includes(item));
+    // 到期或求救的優先
+    pool = [...due, ...rest].map(item => ({ ...item.q, _retry: true }));
+    next();
+    return;
+  }
+
+  const seenSet = new Set(history.filter(h => !h.is_retry).map(h => h.id));
   pool = bank()
     .filter(q => (f === '全部科目' || q.subject === f) && (tf === '全部主題' || q.topic === tf))
-    .sort((a, b) => a.difficulty - b.difficulty || Math.random() - 0.5);
-  retry = []; sessionCount = 0; current = null;
+    .sort((a, b) => {
+      const seenDiff = (seenSet.has(a.id) ? 1 : 0) - (seenSet.has(b.id) ? 1 : 0);
+      if (seenDiff !== 0) return seenDiff;
+      return (a.difficulty - b.difficulty) || (Math.random() - 0.5);
+    });
   next();
+}
+
+function showHint() {
+  currentHintOpen = true;
+  const box = $('hintBox');
+  if (box) box.style.display = 'block';
+  const btn = $('hintBtn');
+  if (btn) btn.style.display = 'none';
 }
 
 function next() {
   answered = false;
-  const due = retry.findIndex(x => x.due <= sessionCount);
-  if (due >= 0) {
-    current = { ...retry.splice(due, 1)[0].q, _retry: true };
+  currentHintOpen = false;
+  lastChosenOrigIdx = -1;
+
+  const dueIdx = sessionRetry.findIndex(x => x.due <= sessionCount);
+  if (dueIdx >= 0) {
+    current = { ...sessionRetry.splice(dueIdx, 1)[0].q, _retry: true };
   } else {
     current = pool.shift();
   }
+
   if (!current) {
-    $('question').innerHTML = `<div class="tips">✨ 這個星系的題目已經全部探索完畢！可以切換其他科目或主題繼續挑戰。</div>`;
+    $('question').innerHTML = `<div class="tips">✨ 這組題目已經全部練習完畢！可以切換其他科目，或回首頁查看你的錯題本與戰績。</div>`;
     render();
     return;
   }
+
   order = current.options.map((_, i) => i).sort(() => Math.random() - 0.5);
   const diffLabel = ['', '⭐ 基礎', '⭐⭐ 進階', '⭐⭐⭐ 挑戰'][current.difficulty] || '基礎';
+  const isRetry = !!current._retry;
+  const hintText = current.keyword_hint || current.tip || '';
+
   $('question').innerHTML = `
     <div class="row">
       <div>
         <span class="pill">${esc(current.subject)} · ${esc(current.topic)}</span>
         <span class="pill purple">${diffLabel}</span>
-        ${current._retry ? '<span class="pill amber">🔁 錯題重新挑戰（選項已打亂）</span>' : ''}
+        ${isRetry ? '<span class="pill amber">🔁 錯題再挑戰（選項已打亂）</span>' : ''}
       </div>
     </div>
-    <h2 style="line-height:1.5;margin:16px 0">${esc(current.stem)}</h2>
+    <h2 style="line-height:1.55;margin:16px 0 12px">${esc(current.stem)}</h2>
+    ${isRetry && hintText ? `
+      <button class="secondary small" id="hintBtn" onclick="showHint()" style="margin-bottom:10px">💡 想不起來？先看破題提示（不爆雷答案）</button>
+      <div class="hint-box small" id="hintBox" style="display:none"><b>🎯 破題訊號：</b>${esc(hintText)}</div>
+    ` : ''}
     <div id="options">
       ${order.map((origIdx, i) => `<button class="option" id="opt_${origIdx}" onclick="answer(${origIdx})"><b>${'ABCD'[i]}.</b> ${esc(current.options[origIdx])}</button>`).join('')}
     </div>
@@ -556,12 +950,54 @@ function next() {
   render();
 }
 
+function formatCompareNote(text) {
+  if (!text) return '';
+  const lines = String(text).split(/\n+/).map(l => l.trim()).filter(Boolean);
+  return `<ul class="fb-compare-list">${lines.map(l => `<li>⚡ ${esc(l)}</li>`).join('')}</ul>`;
+}
+
+function markNeedHelp() {
+  if (!current) return;
+  const key = current.stem.trim();
+  const chosenOption = lastChosenOrigIdx >= 0 ? current.options[lastChosenOrigIdx] : '';
+
+  if (wrongBook[key]) {
+    wrongBook[key].needHelp = true;
+    saveWrongBook();
+  }
+  const btn = $('helpMarkBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '✅ 已標記！老師／家長戰報會看到這題';
+  }
+  if (gasUrl) {
+    fetch(gasUrl, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'logHelp',
+        help: {
+          student: studentName,
+          subject: current.subject,
+          topic: current.topic,
+          concept: current.concept || current.topic,
+          id: current.id,
+          stem: current.stem,
+          chosen_option: chosenOption
+        }
+      })
+    }).catch(() => {});
+  }
+  render();
+}
+
 function sendSummaryReport(dayRecords) {
   if (!gasUrl) return;
-  const dayCount = dayRecords.length;
-  const dayCorrect = dayRecords.filter(x => x.correct).length;
+  const firstRecords = dayRecords.filter(x => !x.is_retry);
+  const retryRecords = dayRecords.filter(x => x.is_retry);
+
   const weakMap = {};
-  dayRecords.forEach(x => {
+  firstRecords.forEach(x => {
     if (!x.correct) {
       const key = `${x.subject}・${x.topic}（${x.concept || x.topic}）`;
       weakMap[key] = (weakMap[key] || 0) + 1;
@@ -572,17 +1008,23 @@ function sendSummaryReport(dayRecords) {
     .slice(0, 3)
     .map(([name, wrong]) => ({ name, wrong }));
 
+  const helpItems = getWrongBookList()
+    .filter(x => x.needHelp)
+    .map(x => ({ subject: x.q.subject, concept: x.q.concept || x.q.topic, stem: x.q.stem }));
+
   fetch(gasUrl, {
-    method: 'POST',
-    mode: 'no-cors',
+    method: 'POST', mode: 'no-cors',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       action: 'sendSummary',
       summary: {
         student: studentName,
-        dayCount,
-        dayCorrect,
-        weakTopics
+        firstCount: firstRecords.length,
+        firstCorrect: firstRecords.filter(x => x.correct).length,
+        retryCount: retryRecords.length,
+        retryCorrect: retryRecords.filter(x => x.correct).length,
+        weakTopics,
+        helpItems
       }
     })
   }).catch(() => {});
@@ -592,64 +1034,191 @@ function answer(chosenOrigIdx) {
   if (answered) return;
   answered = true;
   sessionCount++;
+  lastChosenOrigIdx = chosenOrigIdx;
+
   const isCorrect = chosenOrigIdx === current.answer;
+  const isRetry = !!current._retry;
+  const stemKey = current.stem.trim();
+  const todayStr = today();
+
   const rec = {
-    day: today(), time: new Date().toISOString(), student: studentName,
+    day: todayStr, time: new Date().toISOString(), student: studentName,
     subject: current.subject, topic: current.topic, concept: current.concept || current.topic,
-    id: current.id, correct: isCorrect, is_retry: !!current._retry, tip: current.tip || ''
+    id: current.id, correct: isCorrect, is_retry: isRetry, tip: current.tip || ''
   };
   history.push(rec);
   localStorage.setItem('scienceHistory', JSON.stringify(history));
   if (gasUrl) syncLogToCloud(rec);
-  if (!isCorrect) retry.push({ q: current, due: sessionCount + 5 });
+
+  // 更新跨日錯題本（連續答對 2 次，且跨過至少 1 天，才算畢業）
+  let graduated = false;
+  if (!isCorrect) {
+    const prev = wrongBook[stemKey];
+    wrongBook[stemKey] = {
+      q: { ...current, _retry: undefined },
+      wrongCount: (prev?.wrongCount || 0) + 1,
+      streak: 0,
+      lastWrongDay: todayStr,
+      nextReviewDay: todayStr,
+      needHelp: prev?.needHelp || false
+    };
+    saveWrongBook();
+    // 安排 5 題後再重測一次
+    if (!sessionRetry.some(item => item.q.stem.trim() === stemKey)) {
+      sessionRetry.push({ q: { ...current }, due: sessionCount + 5 });
+    }
+  } else if (wrongBook[stemKey]) {
+    const entry = wrongBook[stemKey];
+    entry.streak = (entry.streak || 0) + 1;
+    if (entry.streak >= 2 && entry.lastWrongDay !== todayStr) {
+      delete wrongBook[stemKey];
+      graduated = true;
+    } else if (entry.streak >= 2) {
+      // 同天連續對，留到明天再驗證一次才畢業
+      entry.streak = 1;
+      entry.nextReviewDay = addDays(todayStr, 1);
+    } else {
+      entry.nextReviewDay = addDays(todayStr, 1);
+    }
+    entry.needHelp = false;
+    saveWrongBook();
+  }
 
   document.querySelectorAll('.option').forEach(b => b.disabled = true);
   $(`opt_${current.answer}`).classList.add('correct');
   if (!isCorrect) $(`opt_${chosenOrigIdx}`).classList.add('wrong');
 
-  const praises = ['🌟 太厲害了！宇宙能量 +4！', '🚀 精準命中！你超強的！', '✨ 漂亮！你的科學腦袋運轉得超快！', '🎉 答對了！離宇宙指揮官又更近一步！'];
-  const dayRecords = history.filter(x => x.day === today());
-  const dayCount = dayRecords.length;
-
-  // 達成 25 題目標（或之後每超過 5 題）一次彙整發送 Telegram 戰報
-  if (dayCount === 25 || (dayCount > 25 && dayCount % 5 === 0)) {
+  const dayRecords = history.filter(x => x.day === todayStr);
+  const firstCount = dayRecords.filter(x => !x.is_retry).length;
+  if (!isRetry && (firstCount === 25 || (firstCount > 25 && firstCount % 5 === 0))) {
     sendSummaryReport(dayRecords);
   }
 
-  $('feedback').innerHTML = `
+  // 組裝五段式弱底友善解題卡
+  const hasReasons = Array.isArray(current.reasons) && current.reasons.some(Boolean);
+  const chosenLetter = 'ABCD'[order.indexOf(chosenOrigIdx)];
+  const correctLetter = 'ABCD'[order.indexOf(current.answer)];
+  const chosenReason = hasReasons ? (current.reasons[chosenOrigIdx] || '') : '';
+  const praises = ['🌟 漂亮！你抓住關鍵字了！', '🚀 精準命中！觀念超清楚！', '✨ 太棒了！宇宙能量 +4！', '🎉 答對了！離目標又更近一步！'];
+
+  const otherReasonsHtml = hasReasons
+    ? `<details class="more-reasons"><summary>想看其他選項的說明？點我展開</summary>` +
+      order.map((idx, i) => `<div class="reason-item"><b>${'ABCD'[i]}. ${esc(current.options[idx])}：</b>${esc(current.reasons[idx] || '詳見白話解')}</div>`).join('') +
+      `</details>`
+    : '';
+
+  const feedbackHtml = `
     <div class="feedback ${isCorrect ? '' : 'bad'}">
-      <b style="font-size:1.1rem">${isCorrect ? praises[Math.floor(Math.random() * praises.length)] : '🌱 沒關係，這題我們先記下來（5 題後再挑戰一次）！'}</b>
-      <p><b>正確答案：</b>${esc(current.options[current.answer])}</p>
-      <p><b>🧠 核心概念：${esc(current.concept || current.topic)}</b><br>${esc(current.explanation)}</p>
-      ${Array.isArray(current.reasons) && current.reasons.some(Boolean) ? `<p><b>🔍 各選項為何對／錯：</b><br>${order.map((idx, i) => `${'ABCD'[i]}. ${esc(current.options[idx])}：${esc(current.reasons[idx] || '詳見核心解析')}`).join('<br>')}</p>` : ''}
-      ${current.tip ? `<p><b>💡 常考提醒：</b>${esc(current.tip)}</p>` : ''}
-      ${dayCount === 25 ? '<p class="pill green">🎊 恭喜完成今日 25 題目標！已為你傳送今日戰報給老師，願意繼續挑戰的你超棒！</p>' : ''}
-      ${dayCount > 25 && dayCount % 5 === 0 ? `<p class="pill amber">🔥 你今天已經完成 ${dayCount} 題了！已更新戰報，超強學習力！</p>` : ''}
-      <div style="margin-top:12px"><button class="primary" onclick="next()">下一題 →</button></div>
+      <span class="fb-head">${
+        isCorrect
+          ? (graduated ? '🎓 太強了！這題連續過關，正式從錯題本畢業！' : (isRetry ? '👏 訂正成功！先過關，明天再驗收一次就畢業！' : praises[Math.floor(Math.random() * praises.length)]))
+          : '🌱 沒關係，答錯剛好把盲點抓出來！（5 題後會再考一次）'
+      }</span>
+
+      <p style="margin:6px 0 10px"><b>正確答案：</b><span class="pill green">${correctLetter}. ${esc(current.options[current.answer])}</span></p>
+
+      ${!isCorrect && chosenReason ? `
+        <div class="fb-block fb-trap">
+          <span class="fb-label">❌ 你剛剛選的 ${chosenLetter} 為什麼容易錯？</span>
+          ${esc(current.options[chosenOrigIdx])}：${esc(chosenReason)}
+        </div>
+      ` : ''}
+
+      ${current.keyword_hint ? `
+        <div class="fb-block fb-keyword">
+          <span class="fb-label">🎯 下次看到這個訊號要想到：</span>
+          ${esc(current.keyword_hint)}
+        </div>
+      ` : ''}
+
+      <div class="fb-block fb-plain">
+        <span class="fb-label">🗣️ 白話這樣懂：</span>
+        ${esc(current.plain_explain || current.explanation)}
+      </div>
+
+      ${(current.compare_note || current.tip) ? `
+        <div class="fb-block fb-compare">
+          <span class="fb-label">⚡ 速記／易混淆對比：</span>
+          ${current.compare_note ? formatCompareNote(current.compare_note) : ''}
+          ${current.tip ? `<div class="small" style="margin-top:6px">💡 ${esc(current.tip)}</div>` : ''}
+        </div>
+      ` : ''}
+
+      ${otherReasonsHtml}
+
+      ${!isRetry && firstCount === 25 ? '<p class="pill green" style="margin-top:8px">🎊 恭喜完成今日 25 題首答目標！已傳送戰報給老師／家長。</p>' : ''}
+      ${!isRetry && firstCount > 25 && firstCount % 5 === 0 ? `<p class="pill amber" style="margin-top:8px">🔥 今天已完成 ${firstCount} 題首答！已更新戰報。</p>` : ''}
+
+      <div class="actions" style="margin-top:14px">
+        <button class="btn-green" onclick="next()">${isCorrect ? '下一題 →' : '✅ 我看懂了，下一題 →'}</button>
+        ${!isCorrect ? `<button class="btn-rose" id="helpMarkBtn" onclick="markNeedHelp()">❓ 還是不懂（標記問老師）</button>` : ''}
+      </div>
     </div>
   `;
+
+  $('feedback').innerHTML = feedbackHtml;
+  $('feedback').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   render();
 }
 
+// ========== 題庫管理與匯入匯出 ==========
 function valid(q) {
-  return q && ['生物','理化','地科'].includes(q.subject) && typeof q.topic === 'string' && q.topic.trim() &&
+  return q && ['生物', '理化', '地科'].includes(q.subject) && typeof q.topic === 'string' && q.topic.trim() &&
     typeof q.stem === 'string' && q.stem.trim() && Array.isArray(q.options) && q.options.length === 4 &&
     Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4 && typeof q.explanation === 'string';
 }
-function saveBank() { localStorage.setItem('scienceBank', JSON.stringify(custom)); render(); }
+
+// 新增或依題幹更新（讓新版解析能覆蓋舊版）
+function upsertCustomQuestions(list) {
+  const indexByStem = new Map();
+  custom.forEach((item, i) => indexByStem.set(item.stem.trim(), i));
+  let added = 0, updated = 0;
+
+  for (const rawQ of list) {
+    const q = {
+      ...rawQ,
+      stem: String(rawQ.stem || rawQ.question || '').trim(),
+      difficulty: Number(rawQ.difficulty || 1),
+      keyword_hint: String(rawQ.keyword_hint || ''),
+      plain_explain: String(rawQ.plain_explain || ''),
+      compare_note: String(rawQ.compare_note || '')
+    };
+    if (!valid(q)) continue;
+    if (indexByStem.has(q.stem)) {
+      const idx = indexByStem.get(q.stem);
+      custom[idx] = { ...custom[idx], ...q, id: custom[idx].id || q.id || crypto.randomUUID() };
+      updated++;
+    } else {
+      indexByStem.set(q.stem, custom.length);
+      custom.push({ ...q, id: q.id || crypto.randomUUID() });
+      added++;
+    }
+  }
+  saveBank();
+  return { added, updated };
+}
+
 function addQuestion() {
   const q = {
-    id: crypto.randomUUID(), subject: $('subject').value, topic: $('topic').value.trim(),
-    concept: $('concept').value.trim() || $('topic').value.trim(), stem: $('stem').value.trim(),
+    id: crypto.randomUUID(),
+    subject: $('subject').value,
+    topic: $('topic').value.trim(),
+    concept: $('concept').value.trim() || $('topic').value.trim(),
+    stem: $('stem').value.trim(),
     options: $('opts').value.split('\n').map(x => x.trim()).filter(Boolean),
-    answer: Number($('answer').value) - 1, explanation: $('explanation').value.trim(),
+    answer: Number($('answer').value) - 1,
+    keyword_hint: $('keyword_hint').value.trim(),
+    plain_explain: $('plain_explain').value.trim(),
+    explanation: $('explanation').value.trim(),
     reasons: $('reasons').value.trim() ? $('reasons').value.split('\n').map(x => x.trim()) : [],
-    tip: $('tip').value.trim(), difficulty: Number($('difficulty').value)
+    compare_note: $('compare_note').value.trim(),
+    tip: $('tip').value.trim(),
+    difficulty: Number($('difficulty').value)
   };
   if (!valid(q)) { alert('請確認所有必填欄位皆已填妥，且需剛好有 4 個選項、正確答案為 1–4。'); return; }
-  custom.push(q); saveBank();
-  ['topic','concept','stem','opts','answer','explanation','reasons','tip'].forEach(id => $(id).value = '');
-  alert('已新增至題庫！');
+  upsertCustomQuestions([q]);
+  ['topic', 'concept', 'stem', 'opts', 'answer', 'keyword_hint', 'plain_explain', 'explanation', 'reasons', 'compare_note', 'tip'].forEach(id => $(id).value = '');
+  alert('已儲存至題庫！');
 }
 
 function download(name, data) {
@@ -658,34 +1227,40 @@ function download(name, data) {
   a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+
 function downloadTemplate() {
-  download('science-question-template.json', [{
-    subject: '生物', topic: '細胞', concept: '植物細胞構造',
-    stem: '題目文字請填於此', options: ['選項A','選項B','選項C','選項D'],
-    answer: 0, explanation: '正確答案與核心概念解析',
-    reasons: ['選項A說明','選項B說明','選項C說明','選項D說明'],
-    tip: '常考重點提醒', difficulty: 1
+  download('science-question-template-v2.json', [{
+    subject: '生物',
+    topic: '細胞',
+    concept: '葉綠體與粒線體',
+    difficulty: 1,
+    stem: '植物細胞中，主要進行光合作用的構造是？',
+    options: ['葉綠體', '粒線體', '細胞膜', '細胞壁'],
+    answer: 0,
+    keyword_hint: '看到「光合作用」→ 找「植物用陽光做食物的綠色工廠」',
+    plain_explain: '葉綠體像太陽能廚房，專門幫植物曬太陽做飯；粒線體像發電廠，負責產生能量。',
+    explanation: '葉綠體含葉綠素，能進行光合作用；粒線體進行呼吸作用。',
+    reasons: [
+      '正確！葉綠體負責光合作用。',
+      '這是發電廠（呼吸作用），不是光合作用。',
+      '細胞膜像警衛室，控制物質進出。',
+      '細胞壁像外牆，提供支持與保護。'
+    ],
+    compare_note: '葉綠體＝植物專屬、做食物（光合）\n粒線體＝動植物都有、產能量（呼吸）',
+    tip: '動物沒有葉綠體，但動植物都有粒線體！'
   }]);
 }
 function exportBank() { download('science-question-bank.json', bank()); }
 function exportProgress() { download('science-progress.json', history); }
+function exportWrongBook() { download('science-wrong-book.json', getWrongBookList()); }
 
 async function importFile(e) {
   try {
     let data = JSON.parse(await e.target.files[0].text());
     if (!Array.isArray(data) && data && Array.isArray(data.questions)) data = data.questions;
     if (!Array.isArray(data)) throw Error('檔案格式必須是 JSON 陣列或包含 questions 欄位的物件。');
-    data = data.map(q => ({ ...q, stem: q.stem || q.question, difficulty: Number(q.difficulty || 1) }));
-    const existing = new Set(bank().map(q => q.stem.trim()));
-    let added = 0;
-    for (const q of data) {
-      if (!valid(q) || existing.has(q.stem.trim())) continue;
-      existing.add(q.stem.trim());
-      custom.push({ ...q, id: crypto.randomUUID() });
-      added++;
-    }
-    saveBank();
-    $('importstatus').textContent = `✅ 成功匯入 ${added} 題（已略過重複或不完整題目）。`;
+    const { added, updated } = upsertCustomQuestions(data);
+    $('importstatus').textContent = `✅ 匯入完成：新增 ${added} 題，更新詳解 ${updated} 題。`;
   } catch (err) {
     $('importstatus').textContent = '❌ 匯入失敗：' + err.message;
   }
@@ -696,21 +1271,13 @@ async function saveGasUrl() {
   gasUrl = $('gasUrl').value.trim();
   localStorage.setItem('scienceGasUrl', gasUrl);
   if (!gasUrl) { $('cloudStatus').textContent = '已清除網址，切換為本機模式。'; render(); return; }
-  $('cloudStatus').textContent = '⏳ 正在從 Google 試算表載入題庫...';
+  $('cloudStatus').textContent = '⏳ 正在從 Google 試算表同步最新題庫與詳解...';
   try {
     const res = await fetch(gasUrl + '?action=getQuestions');
     const json = await res.json();
     if (Array.isArray(json.questions)) {
-      const existing = new Set(bank().map(q => q.stem.trim()));
-      let added = 0;
-      for (const q of json.questions) {
-        if (!valid(q) || existing.has(q.stem.trim())) continue;
-        existing.add(q.stem.trim());
-        custom.push({ ...q, id: q.id || crypto.randomUUID() });
-        added++;
-      }
-      saveBank();
-      $('cloudStatus').textContent = `✅ 雲端同步成功！新增載入 ${added} 題。`;
+      const { added, updated } = upsertCustomQuestions(json.questions);
+      $('cloudStatus').textContent = `✅ 雲端同步成功！新增 ${added} 題，更新 ${updated} 題（含新版解析）。`;
     } else {
       $('cloudStatus').textContent = '⚠️ 已連線，但雲端目前沒有題目資料。';
     }
@@ -719,18 +1286,28 @@ async function saveGasUrl() {
   }
   render();
 }
+
 async function pushBankToCloud() {
   if (!gasUrl) { alert('請先填入 Google Apps Script 網址並儲存。'); return; }
-  $('cloudStatus').textContent = '⏳ 上傳題庫至試算表中...';
+  $('cloudStatus').textContent = '⏳ 上傳並更新題庫至試算表中...';
   try {
-    await fetch(gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'syncQuestions', questions: bank() }) });
+    await fetch(gasUrl, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'syncQuestions', questions: bank() })
+    });
     $('cloudStatus').textContent = '✅ 已送出題庫同步請求，請至 Google 試算表確認「題庫」工作表。';
   } catch (err) {
     $('cloudStatus').textContent = '❌ 上傳失敗：' + err.message;
   }
 }
+
 function syncLogToCloud(rec) {
-  fetch(gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logAnswer', record: rec }) }).catch(() => {});
+  fetch(gasUrl, {
+    method: 'POST', mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'logAnswer', record: rec })
+  }).catch(() => {});
 }
 
 render();
